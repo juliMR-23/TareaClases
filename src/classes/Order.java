@@ -8,23 +8,35 @@ import java.util.ArrayList;
 import java.util.UUID;
 
 public class Order implements PricingStrategy {
-    private UUID id = UUID.randomUUID();
+    private final UUID id = UUID.randomUUID();
     private Customer customer;
     private ArrayList<OrderItem> items = new ArrayList<OrderItem>();
     private OrderStatus status = OrderStatus.CREATED;
 
-    public Order(Customer customer, OrderStatus status) {
+    public Order(Customer customer) {
         this.customer = customer;
-        this.status = status;
     }
 
+
+
     public void addItem(Product p, int qty) {
-        OrderItem item = new OrderItem(p, qty);
-        items.add(item);
+        items.add(new OrderItem(p, qty));
+    }
+
+    public OrderStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(OrderStatus status) {
+        this.status = status;
     }
 
     @Override
     public BigDecimal total(Order order) {
-        return null;
+        BigDecimal total = BigDecimal.ZERO;//inicia en cero
+        for (OrderItem item : items) {
+            total= total.add(item.getSubtotal());// va aumentando, suma todos los subtotales
+        }
+        return total;
     }
 }
