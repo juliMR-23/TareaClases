@@ -2,9 +2,10 @@ package classes;
 
 import interfaces.*;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 
-public class OrderService {
+public class OrderService implements Validator, PaymentGateway, PricingStrategy{
     private PricingStrategy pricing;
     private PaymentGateway payment;
     private ArrayList<Validator> validators;
@@ -15,5 +16,21 @@ public class OrderService {
         this.payment = payment;
         this.validators = validators;
         this.inventory = inventory;
+    }
+
+
+    @Override
+    public String authorize(Order order, BigDecimal amount) {
+        return "";
+    }
+
+    @Override
+    public BigDecimal total(Order order) {
+        return null;
+    }
+
+    @Override
+    public void validate(Order order) {
+
     }
 }
